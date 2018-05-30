@@ -6,10 +6,10 @@ h1. HTTP-запрос
 
 |*Метод*|@POST@|
 |*Путь*|@/api/b2b/{id}/rpc@, где @{id}@ - некоторый идентификатор контрагента, задающийся в настройках контрагентов в диспетчерском приложении|
-|/3.*Обязательные заголовки*|@Authorization: {apikey}@, где {apikey} - ключ, выдаваемый администрацией HiveTaxi|
-|@Authentication@|
-|@Date@|
-|*Опциональные заголовки*|@Accept-Language: {locale}@, где {locale} - локаль, соответствующая стандарту "RFC 2616":https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4, которая будет использована для локализации сообщений об ошибках и прочих локализуемых сообщений и атрибутов (пример: en-US)|
+|/3.*Обязательные заголовки*|@Authorization@ - API-ключ, выдаваемый администрацией HiveTaxi|
+|@Authentication@ - подпись запроса, вычисляемая по алгоритму, описанному на странице [[Подписывание запросов]]|
+|@Date@ - текущая дата в формате RFC 1123|
+|*Опциональные заголовки*|@Accept-Language@ - локаль, соответствующая стандарту "RFC 2616":https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.4, которая будет использована для локализации сообщений об ошибках и прочих локализуемых сообщений и атрибутов (пример: en-US)|
 |*Тело* (JSON)|object JsonRpcRequest|
 
 h3. object JsonRpcRequest
@@ -20,18 +20,32 @@ h3. object JsonRpcRequest
 |params|json|опциональный|Параметры (тип определяется в описании конкретного запроса)|
 |id|number|опциональный|Идентификатор запроса (сервер вернет его же в ответе, если присутствует)|
 
+h3. Пример
+
+<pre>
+POST /api/b2b/100000044547/rpc HTTP/1.1
+Host: dev.hivelogin.ru
+Authorization: 56e7d12f-3e6c-4798-9459-b4f2b02b50cd
+Authentication: hmac admin:2890839269:3zrB/8yLOIYqbm4OdppXbO+PiFQo9JDBkIIK1NyEKvs=
+Date: Tue, 08 May 2018 10:52:40 +0000
+Content-Type: application/json;charset=utf-8
+Content-Length: 41
+
+{"method":"User.getInfo","version":"1.0"}
+</pre>
+
 ----
 
 h1. HTTP-ответ
 
-|*Статус*|200|
+|*Статус*|@200@|
 |*Тело* (JSON)|object JsonRpcResponse|
 
 h3. object JsonRpcResponse
 
 |_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
 |result|json|опциональный|Результат (в случае успеха) (тип определяется в описании конкретного запроса)|
-|error|object JsonRpcError|опциональный|Ошибка (в случае неудачи)|
+|error|object JsonRpcError|опциональный|Ошибка (обязательно присутствует в случае неудачи)|
 |id|number|опциональный|Идентификатор из запроса|
 
 h3. object JsonRpcError
@@ -39,6 +53,16 @@ h3. object JsonRpcError
 |_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
 |code|[[number ErrorCode|Коды-ошибок#number-errorcode]]|обязательный|Код ошибки|
 |message|string|обязательный|Описание ошибки|
+
+h3. Пример
+
+<pre>
+HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+Content-Length: 35
+
+{"result":{"name":"Администратор"}}
+</pre>
 
 ----
 
