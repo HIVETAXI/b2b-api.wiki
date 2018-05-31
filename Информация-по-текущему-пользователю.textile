@@ -19,7 +19,7 @@ h2. Ответ
 
 |*result*|object UserInfo|
 
-h2. object UserInfo
+h3. object UserInfo
 
 |_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
 |name|string|обязательный|Имя пользователя|
