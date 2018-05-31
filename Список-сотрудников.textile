@@ -18,7 +18,7 @@ h2. Пример
 ```json
 {
   "method": "Employees.getEmployees",
-  "version": "1.0"
+  "version": "1.0",
   "params": {
     "groupId": 100000051646
   }
