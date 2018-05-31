@@ -18,15 +18,17 @@ h3. object Params
 
 h2. Пример
 
-<pre><code class="JSON">{
+```json
+{
   "method": "Employees.addEmployee",
-  "version": "1.0"
+  "version": "1.0",
   "params": {
     "groupId": 100000051646,
     "lastName": "Daniel",
     "firstName": "Jack"
   }
-}</code></pre>
+}
+```
 
 ----
 
