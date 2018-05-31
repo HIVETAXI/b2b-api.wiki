@@ -10,10 +10,12 @@ h1. Запрос
 
 h2. Пример
 
-<pre><code class="JSON">{
+```json
+{
   "method": "Contractor.getAccountState",
   "version": "1.0"
-}</code></pre>
+}
+```
 
 ----
 
