@@ -1,0 +1,213 @@
+Подпись формируется, используя механизм "HMAC-SHA256":https://tools.ietf.org/html/rfc2104.
+Значение заголовка @Authentication@ должно иметь формат @hmac {identity}:{nonce}:{digest}@, где:
+* @{identity}@ - логин пользователя (выдается через диспетчерское приложение).
+* @{nonce}@ - некоторое целое число, уникально идентифицирующее запрос на некотором дискретном временном промежутке (например 10 мин). Каждый новый запрос должен сопровождаться новым значением _nonce_.
+* @{digest}@ - подпись сообщения, вычисляемая как @base64encode(hmac_sha256({secret}, "{method}{path}{date}{nonce}"))@, где
+** @{secret}@ – SHA256 хэш пароля пользователя (как и логин, выдается через диспетчерское приложение).
+** @{method}@ - метод запроса (например POST).
+** @{path}@ - путь запроса (например /api/b2b/100000044547/rpc).
+** @{date}@ - текущая дата в формате RFC 1123 (должна совпадать со значением заголовка @Date@).
+** @{nonce}@ - описано выше.
+** @hmac_sha256@ - функция для вычисления подписи (ниже представлены примеры реализации на нескольких языках).
+** @base64encode@ - функция для конвертации байтов в читабельную строку в кодировке Base64.
+
+----
+
+h2. Пример вычисления подписи
+
+h3. Данные пользователя
+
+* *логин*: admin
+* *пароль*: admin
+
+* *SHA256 хэш пароля*: jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=
+
+Хэш здесь представлен в base64-кодировке исключительно для читабельности. В функцию hmac_sha256 нужно передавать сырой вариант.
+
+h3. Данные запроса
+
+* *method*: POST
+* *path*: /api/b2b/100000044547/rpc
+
+h3. Заголовки и их значения для включения в запрос
+
+<pre>
+Date: Tue, 08 May 2018 10:52:40 +0000
+Authentication: hmac admin:2890839269:3zrB/8yLOIYqbm4OdppXbO+PiFQo9JDBkIIK1NyEKvs=
+</pre>
+
+----
+
+h2. Примеры реализации
+
+h3. Java 1.8
+
+```java
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
+import java.time.OffsetDateTime;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+
+import static java.time.format.DateTimeFormatter.RFC_1123_DATE_TIME;
+
+public class NaiveHmacSigner {
+
+    public static byte[] hmac(String algorithm, byte[] secret, String data)
+        throws NoSuchAlgorithmException, InvalidKeyException {
+
+        final Mac mac = Mac.getInstance(algorithm);
+        final SecretKeySpec spec = new SecretKeySpec(secret, algorithm);
+        mac.init(spec);
+        return mac.doFinal(data.getBytes(StandardCharsets.UTF_8));
+    }
+
+
+    private final String identity;
+    private final byte[] secret;
+
+    public NaiveHmacSigner(String id, String key) {
+        this.identity = id;
+        this.secret = Base64.getDecoder().decode(key);
+    }
+
+    public Map<String, String> newSignature(String method, String path)
+        throws InvalidKeyException, NoSuchAlgorithmException {
+
+        final String date = OffsetDateTime.now().format(RFC_1123_DATE_TIME);
+        final String nonce = String.valueOf(System.currentTimeMillis());
+
+        final String data = method + path + date + nonce;
+
+        final String digest = Base64.getEncoder().encodeToString(
+            hmac("HmacSHA256", this.secret, data)
+        );
+
+        final Map<String, String> result = new HashMap<>();
+        result.put("Date", date);
+        result.put("Authentication", String.format("hmac %s:%s:%s", this.identity, nonce, digest));
+        return result;
+    }
+
+
+    public static void main(String[] args) throws NoSuchAlgorithmException, InvalidKeyException {
+
+        NaiveHmacSigner signer = new NaiveHmacSigner("admin", "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=");
+        Map<String, String> signature = signer.newSignature("POST", "/api/b2b/100000044547/rpc");
+
+        System.out.println(signature);
+    }
+}
+```
+
+h3. Python
+
+```python
+from datetime import datetime
+import random
+import hmac
+import hashlib
+import base64
+
+MAXINT = 2**32
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def now_rfc_1123():
+
+    date = datetime.utcnow()
+    weekday = WEEKDAYS[date.weekday()]
+    month = MONTHS[date.month - 1]
+    return "%s, %02d %s %04d %02d:%02d:%02d GMT" % \
+           (weekday, date.day, month, date.year, 
+            date.hour, date.minute, date.second)
+
+
+class NaiveHmacSigner:
+
+    def __init__(self, permanent_id, key):
+
+        self.__id = permanent_id
+        self.__key = base64.standard_b64decode(key)
+
+    def sign(self, *args):
+
+        line = ''
+        for entry in args:
+            line = line + entry
+
+        signature_bytes = \
+            hmac.new(
+                key=self.__key, 
+                msg=line.encode('utf-8'), 
+                digestmod=hashlib.sha256).digest()
+        return base64.standard_b64encode(signature_bytes).decode()
+
+    def new_signature(self, method, uri):
+
+        rand_value = str(random.randint(0, MAXINT))
+        date_value = now_rfc_1123()
+        auth_value = "hmac %s:%s:%s" % \
+                     (self.__id, rand_value, 
+                      self.sign(method.upper(), uri, date_value, rand_value))
+
+        return {
+            u'Date': date_value,
+            u'Authentication': auth_value
+        }
+
+
+c = NaiveHmacSigner('admin', 'jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=')
+print(c.new_signature('POST', '/api/b2b/100000044547/rpc'))
+
+```
+
+h3. PHP
+
+```php
+<?php
+
+function hmac($algorithm, $secret, $data) {
+  return hex2bin(hash_hmac($algorithm, $data, $secret));
+}
+
+class NaiveHmacSigner {
+
+  private $identity;
+
+  private $secret;
+
+  public function __construct($id, $key) {
+    $this->identity = $id;
+    $this->secret = base64_decode($key);
+  }
+
+  public function newSignature($requestMethod, $requestPath) {
+
+    $date = date(DATE_RFC1123);
+    $nonce = time();
+
+    $data = $requestMethod . $requestPath . $date . $nonce;
+
+    $digest = base64_encode(hmac("sha256", $this->secret, $data));
+
+    return array(
+      "Authentication" => "hmac " . $this->identity . ":" . $nonce . ":" . $digest,
+      "Date" => $date
+    );
+  }
+}
+
+$signer = new NaiveHmacSigner("admin", "jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=");
+$signature = $signer->newSignature("POST", "/api/b2b/100000044547/rpc");
+
+print_r($signature);
+
+?>
+```
