@@ -1,0 +1,27 @@
+h2. Запрос
+
+|*method*|Contractor.getGroups|
+|*version*|1.0|
+|*params*|nothing|
+
+h3. Пример
+
+<pre><code class="JSON">
+{
+  "method": "Contractor.getGroups",
+  "version": "1.0"
+}
+</code></pre>
+
+----
+
+h2. Ответ
+
+|*result*|array object ContractorGroupInfo|
+
+h3. object ContractorGroupInfo
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|groupId|number|обязательный|Идентификатор группы|
+|name|string|обязательный|Наименование|
+|locked|boolean|обязательный|Заблокирована ли|
