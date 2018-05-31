@@ -6,12 +6,10 @@ h2. Запрос
 
 h3. Пример
 
-<pre><code class="JSON">
-{
+<pre><code class="JSON">{
   "method": "User.getInfo",
   "version": "1.0"
-}
-</code></pre>
+}</code></pre>
 
 ----
 
