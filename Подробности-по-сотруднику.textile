@@ -14,7 +14,7 @@ h3. object Params
 |groupId|number|обязательный|Идентификатор группы|
 |employeeId|number|обязательный|Идентификатор сотрудника|
 
-h3. Пример
+h2. Пример
 
 <pre><code class="JSON">{
   "method": "Employees.getEmployee",
@@ -27,7 +27,7 @@ h3. Пример
 
 ----
 
-h2. Ответ
+h1. Ответ
 
 |*result*|object ContractorEmployeeFull|
 
