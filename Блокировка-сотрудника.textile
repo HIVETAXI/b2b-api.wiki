@@ -1,0 +1,34 @@
+<div align="center">*Структура запроса соответствует [[Протоколу|Протокол]].*</div>
+
+----
+
+h1. Запрос
+
+|*method*|Employees.lockEmployee|
+|*version*|1.0|
+|*params*|object Params|
+
+h3. object Params
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|groupId|number|обязательный|Идентификатор группы|
+|employeeId|number|обязательный|Идентификатор сотрудника|
+
+h2. Пример
+
+```json
+{
+  "method": "Employees.lockEmployee",
+  "version": "1.0",
+  "params": {
+    "groupId": 100000051646,
+    "employeeId": 1000000054688
+  }
+}
+```
+
+----
+
+h1. Ответ
+
+|*result*|nothing|
