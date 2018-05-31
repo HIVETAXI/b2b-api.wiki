@@ -2,13 +2,13 @@
 
 ----
 
-h2. Запрос
+h1. Запрос
 
 |*method*|Contractor.getGroups|
 |*version*|1.0|
 |*params*|nothing|
 
-h3. Пример
+h2. Пример
 
 <pre><code class="JSON">{
   "method": "Contractor.getGroups",
@@ -17,7 +17,7 @@ h3. Пример
 
 ----
 
-h2. Ответ
+h1. Ответ
 
 |*result*|array object ContractorGroupInfo|
 
