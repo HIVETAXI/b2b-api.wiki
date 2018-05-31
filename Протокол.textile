@@ -22,7 +22,7 @@ h3. object JsonRpcRequest
 
 h3. Пример
 
-<pre>
+```
 POST /api/b2b/100000044547/rpc HTTP/1.1
 Host: dev.hivelogin.ru
 Authorization: 56e7d12f-3e6c-4798-9459-b4f2b02b50cd
@@ -32,7 +32,7 @@ Content-Type: application/json;charset=utf-8
 Content-Length: 41
 
 {"method":"User.getInfo","version":"1.0"}
-</pre>
+```
 
 ----
 
@@ -56,13 +56,13 @@ h3. object JsonRpcError
 
 h3. Пример
 
-<pre>
+```
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=utf-8
 Content-Length: 35
 
 {"result":{"name":"Администратор"}}
-</pre>
+```
 
 ----
 
