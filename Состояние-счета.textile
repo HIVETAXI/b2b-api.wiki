@@ -1,0 +1,27 @@
+<div align="center">*Структура запроса соответствует [[Протоколу|Протокол]].*</div>
+
+----
+
+h1. Запрос
+
+|*method*|Contractor.getAccountState|
+|*version*|1.0|
+|*params*|nothing|
+
+h2. Пример
+
+<pre><code class="JSON">{
+  "method": "Contractor.getAccountState",
+  "version": "1.0"
+}</code></pre>
+
+----
+
+h1. Ответ
+
+|*result*|object AccountState|
+
+h3. object AccountState
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|balance|number|обязательный|Баланс|
