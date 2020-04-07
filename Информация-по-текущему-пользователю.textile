@@ -4,7 +4,7 @@
 
 h1. Запрос
 
-|*method*|Contractor.getInfo|
+|*method*|User.getInfo|
 |*version*|1.0|
 |*params*|nothing|
 
