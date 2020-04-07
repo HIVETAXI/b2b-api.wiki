@@ -148,8 +148,8 @@ class NaiveHmacSigner:
 
 
 if __name__ == '__main__':
-    signer = NaiveHmacSigner(12312313, 'beKXDqRvkrbz+aQpEgn41SSh+9qtLAsb0r2cbcQ24cM=')
-    print(signer.new_signature('GET', '/api/client/mobile/1.0/history'))
+    signer = NaiveHmacSigner('admin', 'jGl25bVBBBW96Qi9Te4V37Fnqchz/Eu4qB9vKrRIqRg=')
+    print(signer.new_signature('POST', '/api/b2b/100000044547/rpc'))
 ```
 
 h3. PHP
