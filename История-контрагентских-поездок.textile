@@ -1,0 +1,110 @@
+<div align="center">*Структура запроса соответствует [[Протоколу|Протокол]].*</div>
+
+----
+
+h1. Запрос
+
+|*method*|Contractor.getHistory|
+|*version*|1.0|
+|*params*|object Params|
+
+h3. object Params
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|offsetOrderingId|number|-|Пагинация по ordering|
+|limit|number|+|Количество элементов в ответе|
+|contractorId|number|+|Идентификатор контрагента|
+|contractorGroupIds|array number|-|Фильтр по группам контрагентов|
+|contractorTaxiId|number|-|Фильтр по службе такси|
+|beginDt|local datetime|+|Начало периода выборки|
+|endDt|local datetime|+|Конец периода выборки|
+|orderSources|array string|+|Выбранные источники заказов|
+|orderStatuses|array string|+|Выбранные статусы заказов|
+|orderTypes|array string|+|Выбранные типы заказов|
+
+----
+
+h1. Ответ
+
+|items|array object Record|
+
+h3. object Record
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|orderId|number|+|Идентификатор заказа|
+|ordering|number|+|Порядок элемента|
+|contractorGroupName|string|+|Имя группы контракта|
+|sourceId|string|+|Источник заказа|
+|stateId|string|+|Состояния заказа|
+|geo|object Geo|+|Информация о маршруте|
+|passenger|object Passenger|+|Информация о пассажире|
+|driver|object Driver|-|Информация о водителе|
+|car|object Car|-|Информация о машине водителя|
+|time|object Time|+|Информация о времени|
+|data|object Data|+|Информация с тарифа|
+
+h3. object Geo
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|submissionCity|string|-|Адрес отправления|
+|route|array string|+|Маршрут|
+|addressComment|string|-|Комментарий к адресу|
+|orderComment|string|-|Комментарий к заказу|
+
+
+h3. object Passenger
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|lastName|string|-|Фамилия|
+|firstName|string|-|Имя|
+|middleName|string|-|Отчество|
+|contact|string|-|Телефон|
+|replyContact|string|-|Телефон для уведомлений|
+
+
+h3. object Driver
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|lastName|string|-|Фамилия|
+|firstName|string|-|Имя|
+|middleName|string|-|Отчество|
+|callSign|string|-|Позывной|
+
+
+
+h3. object Car
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|brand|string|-|Марка|
+|model|string|-|Модель|
+|color|string|-|Цвет|
+|number|string|-|Гос. номер|
+
+
+h3. object Time
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|createDt|local datetime|+|Время создания заказа|
+|preorderDt|local datetime|-|Время, на которое назначен заказ, если это предзаказ|
+|completeDt|local datetime|+|Время завершения заказа|
+|orderFormattedDuration|string|+|Форматированная длительность заказа|
+
+h3. object Data
+
+|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
+|minCost|number|-|Минимальная стоимость|
+|options|string|-|Опции|
+|optionsCost|number|-|Стоимость опций|
+|townDistanceInMeters|number|-|Расстояние по городу|
+|townDuration|string|-|Длительность заказа по городу|
+|outOfTownDistanceInMeters|number|-|Расстояние за городом|
+|outOfTownDuration|string|-|Длительность заказа за городом|
+|waitingDuration|string|-|Время ожидания|
+|waitingCost|number|-|Стоимость ожидания|
+|standingDuration|string|-|Время простоя|
+|standingCost|number|-|Стоимость простоя|
+|vat|number|-|Налог|
+|cost|number|-|Стоимость заказа|
+|costWithVat|number|-|Стоимость заказа с налогом|
+|fixedCost|number|-|Фиксированная стоимость|
+
