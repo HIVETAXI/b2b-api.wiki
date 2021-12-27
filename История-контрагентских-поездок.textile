@@ -108,3 +108,19 @@ h3. object Data
 |costWithVat|number|-|Стоимость заказа с налогом|
 |fixedCost|number|-|Фиксированная стоимость|
 
+h3. Order Type
+
+|current|Текущий|
+|preorder|Предзаказ|
+
+h3. Order Status
+
+|completed|Завершён|
+|cancelled|Отменён|
+
+h3. Order Source
+
+|dispatcher_interface|Заказ из диспетчерской|
+|mobile_app_client|С мобильного приложения|
+|contractor_api|API контрагента|
+|integration_api|Интеграционное API|
