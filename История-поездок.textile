@@ -7,12 +7,12 @@
 
 h3. object Params
 
-|@begin@|"string LocalDateTime":../string-LocalDateTime|Начало периода выборки|
-|@end@|"string LocalDateTime":../string-LocalDateTime|Конец периода выборки|
+|@begin@|[[string LocalDateTime]]|Начало периода выборки|
+|@end@|[[string LocalDateTime]]|Конец периода выборки|
 |@orderSources@|"string OrderSource":#string-OrderSource[]|Выбранные источники заказов|
 |@orderStatuses@|"string OrderStatus":#string-OrderStatus[]|Выбранные статусы заказов|
 |@orderTypes@|"string OrderType":#string-OrderType[]|Выбранные статусы заказов|
-|@groups@|number[]?|Фильтр по "группам контрагентов":../Список-групп|
+|@groups@|number[]?|Фильтр по [[группам контрагентов|Список групп]]|
 |@limit@|number|Количество элементов в ответе|
 |@fromOrdering@|number?|Пагинация по ordering|
 
@@ -65,9 +65,9 @@ h3. object Car
 
 h3. object Time
 
-|@created@|"string LocalDateTime":../string-LocalDateTime|Время создания заказа|
-|@preorderAt@|"string LocalDateTime":../string-LocalDateTime?|Время, на которое создан заказ, если это предзаказ|
-|@completed@|"string LocalDateTime":../string-LocalDateTime|Время завершения заказа|
+|@created@|[[string LocalDateTime]]|Время создания заказа|
+|@preorderAt@|[[string LocalDateTime]]?|Время, на которое создан заказ, если это предзаказ|
+|@completed@|[[string LocalDateTime]]|Время завершения заказа|
 |@duration@|string|Форматированная длительность заказа|
 
 h3. object Receipt
