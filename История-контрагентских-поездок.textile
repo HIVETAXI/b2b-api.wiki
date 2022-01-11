@@ -1,126 +1,106 @@
 <div align="center">*Структура запроса соответствует [[Протоколу|Протокол]].*</div>
 
-----
-
-h1. Запрос
-
-|*method*|Contractor.getHistory|
-|*version*|1.0|
-|*params*|object Params|
+|method|@Reports.getHistory@|
+|version|1.0|
+|params|"object Params":#object-Params|
+|result|"object Result":#object-Result|
 
 h3. object Params
 
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|offsetOrderingId|number|-|Пагинация по ordering|
-|limit|number|+|Количество элементов в ответе|
-|contractorId|number|+|Идентификатор контрагента|
-|contractorGroupIds|array number|-|Фильтр по группам контрагентов|
-|contractorTaxiId|number|-|Фильтр по службе такси|
-|beginDt|local datetime|+|Начало периода выборки|
-|endDt|local datetime|+|Конец периода выборки|
-|orderSources|array string|+|Выбранные источники заказов|
-|orderStatuses|array string|+|Выбранные статусы заказов|
-|orderTypes|array string|+|Выбранные типы заказов|
+|@begin@|"string LocalDateTime":../string-LocalDateTime|Начало периода выборки|
+|@end@|"string LocalDateTime":../string-LocalDateTime|Конец периода выборки|
+|@orderSources@|"string OrderSource":#string-OrderSource[]|Выбранные источники заказов|
+|@orderStatuses@|"string OrderStatus":#string-OrderStatus[]|Выбранные статусы заказов|
+|@orderTypes@|"string OrderType":#string-OrderType[]|Выбранные статусы заказов|
+|@groups@|number[]?|Фильтр по "группам контрагентов":../Список-групп|
+|@limit@|number|Количество элементов в ответе|
+|@fromOrdering@|number?|Пагинация по ordering|
 
-----
+h3. object Result
 
-h1. Ответ
+|@items@|"object Order":#object-Order[]|
 
-|items|array object Record|
+h3. object Order
 
-h3. object Record
-
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|orderId|number|+|Идентификатор заказа|
-|ordering|number|+|Порядок элемента|
-|contractorGroupName|string|+|Имя группы контракта|
-|sourceId|string|+|Источник заказа|
-|stateId|string|+|Состояния заказа|
-|geo|object Geo|+|Информация о маршруте|
-|passenger|object Passenger|+|Информация о пассажире|
-|driver|object Driver|-|Информация о водителе|
-|car|object Car|-|Информация о машине водителя|
-|time|object Time|+|Информация о времени|
-|data|object Data|+|Информация с тарифа|
+|@orderId@|number|Идентификатор заказа|
+|@ordering@|number|Порядковый номер элемента для пагинации|
+|@source@|"string OrderSource":#string-OrderSource|Источник заказа|
+|@status@|"string OrderStatus":#string-OrderStatus|Статус заказа|
+|@comment@|string?|Комментарий к заказу|
+|@geo@|"object Geo":#object-Geo|Информация о маршруте|
+|@employee@|"object Employee":#object-Employee|Информация о сотруднике (пассажире)|
+|@driver@|"object Driver":#object-Driver?|Информация о водителе|
+|@car@|"object Car":#object-Car?|Информация о машине водителя|
+|@time@|"object Time":#object-Time|Информация о времени|
+|@receipt@|"object Receipt":#object-Receipt?|Информация о расчете|
 
 h3. object Geo
 
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|submissionCity|string|-|Адрес отправления|
-|route|array string|+|Маршрут|
-|addressComment|string|-|Комментарий к адресу|
-|orderComment|string|-|Комментарий к заказу|
+|@submissionCity@|string?|Адрес отправления|
+|@route@|string[]|Маршрут|
+|@addressComment@|string?|Комментарий к адресу подачи|
 
+h3. object Employee
 
-h3. object Passenger
-
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|lastName|string|-|Фамилия|
-|firstName|string|-|Имя|
-|middleName|string|-|Отчество|
-|contact|string|-|Телефон|
-|replyContact|string|-|Телефон для уведомлений|
-
+|@groupName@|string|Название группы|
+|@lastName@|string|Фамилия|
+|@firstName@|string|Имя|
+|@middleName@|string?|Отчество|
+|@phone@|string|Телефон|
+|@replyPhon@e|string?|Телефон для связи|
 
 h3. object Driver
 
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|lastName|string|-|Фамилия|
-|firstName|string|-|Имя|
-|middleName|string|-|Отчество|
-|callSign|string|-|Позывной|
-
-
+|@lastName@|string|Фамилия|
+|@firstName@|string|Имя|
+|@middleName@|string?|Отчество|
+|@callSign@|string?|Позывной|
 
 h3. object Car
 
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|brand|string|-|Марка|
-|model|string|-|Модель|
-|color|string|-|Цвет|
-|number|string|-|Гос. номер|
-
+|@brand@|string|Марка|
+|@model@|string|Модель|
+|@color@|string|Цвет|
+|@number@|string|Гос. номер|
 
 h3. object Time
 
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|createDt|local datetime|+|Время создания заказа|
-|preorderDt|local datetime|-|Время, на которое назначен заказ, если это предзаказ|
-|completeDt|local datetime|+|Время завершения заказа|
-|orderFormattedDuration|string|+|Форматированная длительность заказа|
+|@created@|"string LocalDateTime":../string-LocalDateTime|Время создания заказа|
+|@preorderAt@|"string LocalDateTime":../string-LocalDateTime?|Время, на которое создан заказ, если это предзаказ|
+|@completed@|"string LocalDateTime":../string-LocalDateTime|Время завершения заказа|
+|@duration@|string|Форматированная длительность заказа|
 
-h3. object Data
+h3. object Receipt
 
-|_.Атрибут|_.[[Тип|Типы JSON атрибутов]]|_.Обязательность|_.Описание|
-|minCost|number|-|Минимальная стоимость|
-|options|string|-|Опции|
-|optionsCost|number|-|Стоимость опций|
-|townDistanceInMeters|number|-|Расстояние по городу|
-|townDuration|string|-|Длительность заказа по городу|
-|outOfTownDistanceInMeters|number|-|Расстояние за городом|
-|outOfTownDuration|string|-|Длительность заказа за городом|
-|waitingDuration|string|-|Время ожидания|
-|waitingCost|number|-|Стоимость ожидания|
-|standingDuration|string|-|Время простоя|
-|standingCost|number|-|Стоимость простоя|
-|vat|number|-|Налог|
-|cost|number|-|Стоимость заказа|
-|costWithVat|number|-|Стоимость заказа с налогом|
-|fixedCost|number|-|Фиксированная стоимость|
+|@cost@|number|Стоимость заказа|
+|@minCost@|number?|Минимальная стоимость|
+|@options@|string[]?|Опции|
+|@optionsCost@|number?|Стоимость опций|
+|@townDistanceMeters@|number?|Расстояние по городу|
+|@townDuration@|string|Форматированная длительность заказа по городу|
+|@outOfTownDistanceMeters@|number?|Расстояние за городом|
+|@outOfTownDuration@|string?|Форматированная длительность заказа за городом|
+|@waitingDuration@|string?|Форматированная длительность платного ожидания|
+|@waitingCost@|number?|Стоимость платного ожидания|
+|@standingDuration@|string?|Форматированная длительность простоя в пути|
+|@standingCost@|number?|Стоимость простоя в пути|
+|@vat@|number?|НДС|
+|@costWithVat@|number?|Стоимость заказа с учетом НДС|
+|@fixedCost@|number?|Фиксированная стоимость|
 
-h3. Order Type
+h3. string OrderSource
 
-|current|Текущий|
-|preorder|Предзаказ|
+|@dispatcher_interface@|Заказ из диспетчерской|
+|@mobile_app_client@|С мобильного приложения|
+|@contractor_api@|API контрагента|
+|@integration_api@|Интеграционное API|
 
-h3. Order Status
+h3. string OrderStatus
 
-|completed|Завершён|
-|cancelled|Отменён|
+|@completed@|Завершён|
+|@cancelled@|Отменён|
 
-h3. Order Source
+h3. string OrderType
 
-|dispatcher_interface|Заказ из диспетчерской|
-|mobile_app_client|С мобильного приложения|
-|contractor_api|API контрагента|
-|integration_api|Интеграционное API|
+|@current@|Текущий|
+|@preorder@|Предзаказ|
