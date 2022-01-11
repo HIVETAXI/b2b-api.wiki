@@ -1,0 +1,42 @@
+<div align="center">*Структура запроса соответствует [[Протоколу|Протокол]].*</div>
+
+|method|@Reports.exportHistory@|
+|version|1.0|
+|params|"object Params":#object-Params|
+|result|"object Result":#object-Result|
+
+h3. object Params
+
+|@format@|"string Format":#string-Format|Формат файла|
+|@begin@|[[string LocalDateTime]]|Начало периода выборки|
+|@end@|[[string LocalDateTime]]|Конец периода выборки|
+|@orderSources@|"string OrderSource":#string-OrderSource[]|Выбранные источники заказов|
+|@orderStatuses@|"string OrderStatus":#string-OrderStatus[]|Выбранные статусы заказов|
+|@orderTypes@|"string OrderType":#string-OrderType[]|Выбранные статусы заказов|
+|@groups@|number[]?|Фильтр по [[группам контрагентов|Список групп]]|
+
+h3. object Result
+
+|@uri@|string|Ссылка на скачивание файла |
+
+h3. string Format
+
+|@xls@|
+|@xlsx@|
+
+h3. string OrderSource
+
+|@dispatcher_interface@|Заказ из диспетчерской|
+|@mobile_app_client@|С мобильного приложения|
+|@contractor_api@|API контрагента|
+|@integration_api@|Интеграционное API|
+
+h3. string OrderStatus
+
+|@completed@|Завершён|
+|@cancelled@|Отменён|
+
+h3. string OrderType
+
+|@current@|Текущий|
+|@preorder@|Предзаказ|
